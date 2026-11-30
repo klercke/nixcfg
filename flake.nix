@@ -2,7 +2,7 @@
   description = "@klercke/@d0c_z3r0d4y's NixOS Config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -12,7 +12,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -52,7 +52,7 @@
     };
 
     zapp = {
-      url = "github:zsa/zapp";
+      url = "github:MrSteppy/zapp/5f1f205"; # https://github.com/zsa/zapp/issues/18
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
