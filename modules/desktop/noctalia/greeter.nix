@@ -15,7 +15,7 @@
       enable = true;
 
       settings = {
-        session.default = "Hyprland";
+        session.default = "Umbriel";
         appearance.hide_logo = true;
       };
     };
