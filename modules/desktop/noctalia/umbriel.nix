@@ -90,10 +90,9 @@ in
           };
           "Mod+S" = noctalia "panel-toggle control-center";
           "Mod+Shift+V" = noctalia "panel-toggle clipboard";
-          "Mod+Comma" = noctalia "settings-toggle";
           "Alt+Tab" = noctalia "window-switcher hold";
           "Mod+Shift+S" = noctalia "screenshot-region";
-          "Mod+Shift+L" = noctalia "session lock";
+          "Mod+Escape" = noctalia "session lock";
           "Mod+Shift+M" = "session-quit";
           "Mod+Shift+Escape" = {
             action = "shortcuts-inhibit-toggle";
@@ -118,7 +117,6 @@ in
             action = "overview-toggle";
             repeat = false;
           };
-          "Mod+Alt+T" = "layout-toggle-split";
 
           "Mod+H" = "window-focus-or-output-left";
           "Mod+J" = "window-focus-or-output-down";
@@ -129,6 +127,10 @@ in
           "Mod+Up" = "window-focus-or-output-up";
           "Mod+Right" = "window-focus-or-output-right";
 
+          "Mod+Shift+H" = "window-swap-left";
+          "Mod+Shift+J" = "window-swap-down";
+          "Mod+Shift+K" = "window-swap-up";
+          "Mod+Shift+L" = "window-swap-right";
           "Mod+Shift+Left" = "window-swap-left";
           "Mod+Shift+Down" = "window-swap-down";
           "Mod+Shift+Up" = "window-swap-up";
@@ -140,6 +142,9 @@ in
           "Mod+Equal" = "window-modify-primary-extent 0.1";
           "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1";
           "Mod+Shift+Equal" = "window-modify-secondary-extent 0.1";
+
+          "Mod+Comma" = "window-consume-or-expel-left";
+          "Mod+Period" = "window-consume-or-expel-right";
 
           "Mod+Space" = {
             action = "submap layout";
