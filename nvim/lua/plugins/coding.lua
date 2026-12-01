@@ -1,3 +1,11 @@
+-- blink-cmp-git shows an error popup whenever the API can't see a repo.
+-- Treat a 404 as "nothing to complete" and still report every other error.
+local function git_on_error(code, stderr)
+  if stderr and (stderr:find("404", 1, true) or stderr:find("410", 1, true)) then
+    return true
+  end
+  return require("blink-cmp-git.default.common").default_on_error(code, stderr)
+end
 -- Enter accepts, <C-space> opens the menu, <C-n>/<C-p> or arrows move, <C-e> closes.
 -- That is LazyVim's "enter" preset.
 require("blink.cmp").setup({
@@ -55,6 +63,7 @@ require("blink.cmp").setup({
                   local repo = require("blink-cmp-git.utils").get_repo_owner_and_repo()
                   return common.github_api_args(command, token, "repos/" .. repo .. "/issues?per_page=100")
                 end,
+                on_error = git_on_error,
               },
               pull_request = {
                 get_command_args = function(command, token)
@@ -62,7 +71,14 @@ require("blink.cmp").setup({
                   local repo = require("blink-cmp-git.utils").get_repo_owner_and_repo()
                   return common.github_api_args(command, token, "repos/" .. repo .. "/pulls?per_page=100")
                 end,
+                on_error = git_on_error,
               },
+              mention = { on_error = git_on_error },
+            },
+            gitlab = {
+              issue = { on_error = git_on_error },
+              pull_request = { on_error = git_on_error },
+              mention = { on_error = git_on_error },
             },
           },
         },
