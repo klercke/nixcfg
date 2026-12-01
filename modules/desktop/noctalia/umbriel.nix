@@ -54,9 +54,14 @@ in
           };
         };
 
+        colors.border = {
+          focused = "#a89984FF";
+          unfocused = "#3c3836FF";
+        };
+
         layout = {
           mode = "dwindle";
-          gap = 5;
+          gap = 15;
           dwindle.preserve_split = true;
         };
 
@@ -108,19 +113,26 @@ in
           };
           "Mod+Alt+T" = "layout-toggle-split";
 
-          "Mod+H" = "window-focus-left";
-          "Mod+J" = "window-focus-down";
-          "Mod+K" = "window-focus-up";
-          "Mod+L" = "window-focus-right";
-          "Mod+Left" = "window-focus-left";
-          "Mod+Down" = "window-focus-down";
-          "Mod+Up" = "window-focus-up";
-          "Mod+Right" = "window-focus-right";
+          "Mod+H" = "window-focus-or-output-left";
+          "Mod+J" = "window-focus-or-output-down";
+          "Mod+K" = "window-focus-or-output-up";
+          "Mod+L" = "window-focus-or-output-right";
+          "Mod+Left" = "window-focus-or-output-left";
+          "Mod+Down" = "window-focus-or-output-down";
+          "Mod+Up" = "window-focus-or-output-up";
+          "Mod+Right" = "window-focus-or-output-right";
 
           "Mod+Shift+Left" = "window-swap-left";
           "Mod+Shift+Down" = "window-swap-down";
           "Mod+Shift+Up" = "window-swap-up";
           "Mod+Shift+Right" = "window-swap-right";
+
+          "Mod+R" = "window-cycle-primary-extent";
+          "Mod+Shift+R" = "window-cycle-secondary-extent";
+          "Mod+Minus" = "window-modify-primary-extent -0.1";
+          "Mod+Equal" = "window-modify-primary-extent 0.1";
+          "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1";
+          "Mod+Shift+Equal" = "window-modify-secondary-extent 0.1";
 
           # Media keys through Noctalia so its OSD shows
           "XF86AudioRaiseVolume" = {
@@ -172,18 +184,18 @@ in
           {
             match.app_id = "^dev.noctalia.Noctalia$";
             default_floating = true;
-            default_size = [
-              1020
-              900
-            ];
+            default_floating_size_px = {
+              width = 1020;
+              height = 900;
+            };
           }
           {
             match.app_id = "^dev.noctalia.UmbrielSharePicker$";
             default_floating = true;
-            default_size = [
-              800
-              600
-            ];
+            default_floating_size_px = {
+              width = 1020;
+              height = 900;
+            };
           }
         ];
 
