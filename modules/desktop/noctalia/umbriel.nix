@@ -63,6 +63,13 @@ in
           mode = "dwindle";
           gap = 15;
           dwindle.preserve_split = true;
+          scrolling.default_extent_fraction = 0.5;
+          extent_presets = [
+            0.333
+            0.5
+            0.667
+            1.0
+          ];
         };
 
         animation.dim_unfocused = {
@@ -133,6 +140,28 @@ in
           "Mod+Equal" = "window-modify-primary-extent 0.1";
           "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1";
           "Mod+Shift+Equal" = "window-modify-secondary-extent 0.1";
+
+          "Mod+Space" = {
+            action = "submap layout";
+            repeat = false;
+          };
+          "submap[layout],S" = {
+            action = "workspace-set-layout scrolling";
+            submap = "reset";
+          };
+          "submap[layout],D" = {
+            action = "workspace-set-layout dwindle";
+            submap = "reset";
+          };
+          "submap[layout],M" = {
+            action = "workspace-set-layout master";
+            submap = "reset";
+          };
+          "submap[layout],F" = {
+            action = "workspace-set-layout stacking";
+            submap = "reset";
+          };
+          "submap[layout],Escape" = "submap reset";
 
           # Media keys through Noctalia so its OSD shows
           "XF86AudioRaiseVolume" = {
