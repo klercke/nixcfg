@@ -1,9 +1,14 @@
 {
   flake.modules.homeManager.freyr-hyprland = {
     wayland.windowManager.hyprland.settings = {
-      monitor = ",1920x1080@60,auto,1";
+      monitor = {
+        output = "";
+        mode = "1920x1080@60";
+        position = "auto";
+        scale = "1";
+      };
 
-      input = {
+      config.input = {
         kb_layout = "us";
         kb_variant = "colemak";
       };

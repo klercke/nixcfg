@@ -1,73 +1,92 @@
 {
-  flake.modules.homeManager.hyprland-binds = {
-    wayland.windowManager.hyprland.settings = {
-      bind = [
-        "$mainMod, Return, exec, $terminal"
-        "$mainMod_SHIFT, Q, killactive"
-        "$mainMod_SHIFT, M, exit"
-        "$mainMod, V, togglefloating"
-        "$mainMod, D, exec, $noctalia panel-toggle launcher"
-        "$mainMod, S, exec, $noctalia panel-toggle control-center"
-        "$mainMod_SHIFT, V, exec, $noctalia panel-toggle clipboard"
-        "$mainMod, comma, exec, $noctalia settings-toggle"
-        "ALT, Tab, exec, $noctalia window-switcher hold"
-        "$mainMod_SHIFT, L, exec, $noctalia session lock"
-        "$mainMod, F, fullscreen"
-        "$mainMod_SHIFT, S, exec, $noctalia screenshot-region"
+  flake.modules.homeManager.hyprland-binds =
+    { lib, ... }:
+    let
+      inherit (lib.generators) mkLuaInline toLua;
 
-        "$mainMod, h, movefocus, l"
-        "$mainMod, l, movefocus, r"
-        "$mainMod, k, movefocus, u"
-        "$mainMod, j, movefocus, d"
+      mod = "SUPER";
+      terminal = "ghostty";
+      noctalia = "noctalia msg";
 
-        "$mainMod, left, movefocus, l"
-        "$mainMod, right, movefocus, r"
-        "$mainMod, up, movefocus, u"
-        "$mainMod, down, movefocus, d"
+      # Builds an hl.bind call from a key combo, a Lua dispatcher, and optional flags
+      bind = key: dsp: {
+        _args = [
+          key
+          (mkLuaInline dsp)
+        ];
+      };
+      bindWith = key: dsp: opts: {
+        _args = [
+          key
+          (mkLuaInline dsp)
+          opts
+        ];
+      };
 
-        "$mainMod, 1, workspace, 1"
-        "$mainMod, 2, workspace, 2"
-        "$mainMod, 3, workspace, 3"
-        "$mainMod, 4, workspace, 4"
-        "$mainMod, 5, workspace, 5"
-        "$mainMod, 6, workspace, 6"
-        "$mainMod, 7, workspace, 7"
-        "$mainMod, 8, workspace, 8"
-        "$mainMod, 9, workspace, 9"
-        "$mainMod, 0, workspace, 10"
+      exec = cmd: "hl.dsp.exec_cmd(${toLua { } cmd})";
+      focus = dir: "hl.dsp.focus({ direction = ${toLua { } dir} })";
 
-        "$mainMod_SHIFT, 1, movetoworkspace, 1"
-        "$mainMod_SHIFT, 2, movetoworkspace, 2"
-        "$mainMod_SHIFT, 3, movetoworkspace, 3"
-        "$mainMod_SHIFT, 4, movetoworkspace, 4"
-        "$mainMod_SHIFT, 5, movetoworkspace, 5"
-        "$mainMod_SHIFT, 6, movetoworkspace, 6"
-        "$mainMod_SHIFT, 7, movetoworkspace, 7"
-        "$mainMod_SHIFT, 8, movetoworkspace, 8"
-        "$mainMod_SHIFT, 9, movetoworkspace, 9"
-        "$mainMod_SHIFT, 0, movetoworkspace, 10"
-      ];
+      lockedRepeat = {
+        locked = true;
+        repeating = true;
+      };
+      locked = {
+        locked = true;
+      };
 
-      bindel = [
-        ", XF86AudioRaiseVolume, exec, $noctalia volume-up"
-        ", XF86AudioLowerVolume, exec, $noctalia volume-down"
-        ", XF86AudioMute, exec, $noctalia volume-mute"
-        ", XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-        ", XF86MonBrightnessUp, exec, $noctalia brightness-up"
-        ", XF86MonBrightnessDown, exec, $noctalia brightness-down"
-      ];
+      # Keys 1-9 map to workspaces 1-9, and key 0 maps to workspace 10
+      workspaceBinds = lib.concatMap (
+        i:
+        let
+          key = toString (lib.mod i 10);
+          ws = toString i;
+        in
+        [
+          (bind "${mod} + ${key}" "hl.dsp.focus({ workspace = ${ws} })")
+          (bind "${mod} + SHIFT + ${key}" "hl.dsp.window.move({ workspace = ${ws} })")
+        ]
+      ) (lib.range 1 10);
+    in
+    {
+      wayland.windowManager.hyprland.settings.bind = [
+        (bind "${mod} + Return" (exec terminal))
+        (bind "${mod} + SHIFT + Q" "hl.dsp.window.close()")
+        (bind "${mod} + SHIFT + M" "hl.dsp.exit()")
+        (bind "${mod} + V" ''hl.dsp.window.float({ action = "toggle" })'')
+        (bind "${mod} + D" (exec "${noctalia} panel-toggle launcher"))
+        (bind "${mod} + S" (exec "${noctalia} panel-toggle control-center"))
+        (bind "${mod} + SHIFT + V" (exec "${noctalia} panel-toggle clipboard"))
+        (bind "${mod} + comma" (exec "${noctalia} settings-toggle"))
+        (bind "ALT + Tab" (exec "${noctalia} window-switcher hold"))
+        (bind "${mod} + SHIFT + L" (exec "${noctalia} session lock"))
+        (bind "${mod} + F" "hl.dsp.window.fullscreen()")
+        (bind "${mod} + SHIFT + S" (exec "${noctalia} screenshot-region"))
 
-      bindl = [
-        ", XF86AudioNext, exec, $noctalia media next"
-        ", XF86AudioPause, exec, $noctalia media toggle"
-        ", XF86AudioPlay, exec, $noctalia media toggle"
-        ", XF86AudioPrev, exec, $noctalia media previous"
-      ];
+        (bind "${mod} + h" (focus "left"))
+        (bind "${mod} + l" (focus "right"))
+        (bind "${mod} + k" (focus "up"))
+        (bind "${mod} + j" (focus "down"))
 
-      bindm = [
-        "$mainMod, mouse:272, movewindow"
-        "$mainMod, mouse:273, resizewindow"
-      ];
+        (bind "${mod} + left" (focus "left"))
+        (bind "${mod} + right" (focus "right"))
+        (bind "${mod} + up" (focus "up"))
+        (bind "${mod} + down" (focus "down"))
+
+        (bindWith "XF86AudioRaiseVolume" (exec "${noctalia} volume-up") lockedRepeat)
+        (bindWith "XF86AudioLowerVolume" (exec "${noctalia} volume-down") lockedRepeat)
+        (bindWith "XF86AudioMute" (exec "${noctalia} volume-mute") lockedRepeat)
+        (bindWith "XF86AudioMicMute" (exec "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle") lockedRepeat)
+        (bindWith "XF86MonBrightnessUp" (exec "${noctalia} brightness-up") lockedRepeat)
+        (bindWith "XF86MonBrightnessDown" (exec "${noctalia} brightness-down") lockedRepeat)
+
+        (bindWith "XF86AudioNext" (exec "${noctalia} media next") locked)
+        (bindWith "XF86AudioPause" (exec "${noctalia} media toggle") locked)
+        (bindWith "XF86AudioPlay" (exec "${noctalia} media toggle") locked)
+        (bindWith "XF86AudioPrev" (exec "${noctalia} media previous") locked)
+
+        (bindWith "${mod} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
+        (bindWith "${mod} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
+      ]
+      ++ workspaceBinds;
     };
-  };
 }

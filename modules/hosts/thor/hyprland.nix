@@ -2,8 +2,19 @@
   flake.modules.homeManager.thor-hyprland = {
     wayland.windowManager.hyprland.settings = {
       monitor = [
-        "DP-1, highrr, 0x0, auto"
-        "DP-2, preferred, auto-center-left, auto, transform, 1"
+        {
+          output = "DP-1";
+          mode = "highrr";
+          position = "0x0";
+          scale = "auto";
+        }
+        {
+          output = "DP-2";
+          mode = "preferred";
+          position = "auto-center-left";
+          scale = "auto";
+          transform = 1;
+        }
       ];
     };
   };
