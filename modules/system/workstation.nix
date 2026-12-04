@@ -37,6 +37,7 @@
         config.flake.modules.nixos.netbird
         config.flake.modules.nixos.btrfs
         config.flake.modules.nixos.fwupd
+        config.flake.modules.nixos.luks-fido2
       ];
 
       environment.systemPackages = [
