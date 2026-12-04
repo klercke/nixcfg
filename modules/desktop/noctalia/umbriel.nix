@@ -37,16 +37,21 @@ in
       enable = true;
       package = null; # installed by programs.umbriel in the noctalia-greeter.nix nixos module
       settings = {
-        general.autostart = [ "noctalia" ];
-
+        general = {
+          autostart = [ "noctalia" ];
+          show_cheatsheet = false;
+        };
         appearance = {
           prefer_no_csd = true;
           border_width = 2;
           corner_radius = 8;
           blur = {
             enabled = true;
-            passes = 3;
-            radius = 8;
+            passes = 2;
+            radius = 5;
+            noise = 0.02;
+            brightness = 0.9;
+            client_requests = false;
           };
           shadow = {
             enabled = true;
@@ -73,8 +78,8 @@ in
         };
 
         animation.dim_unfocused = {
-          enabled = true;
-          dim = 0.25;
+          enabled = false;
+          #dim = 0.25;
         };
 
         keybinds = workspaceBinds // {
@@ -127,14 +132,14 @@ in
           "Mod+Up" = "window-focus-or-output-up";
           "Mod+Right" = "window-focus-or-output-right";
 
-          "Mod+Shift+H" = "window-swap-left";
-          "Mod+Shift+J" = "window-swap-down";
-          "Mod+Shift+K" = "window-swap-up";
-          "Mod+Shift+L" = "window-swap-right";
-          "Mod+Shift+Left" = "window-swap-left";
-          "Mod+Shift+Down" = "window-swap-down";
-          "Mod+Shift+Up" = "window-swap-up";
-          "Mod+Shift+Right" = "window-swap-right";
+          "Mod+Shift+H" = "window-move-or-output-left";
+          "Mod+Shift+J" = "window-move-or-output-down";
+          "Mod+Shift+K" = "window-move-or-output-up";
+          "Mod+Shift+L" = "window-move-or-output-right";
+          "Mod+Shift+Left" = "window-move-or-output-left";
+          "Mod+Shift+Down" = "window-move-or-output-down";
+          "Mod+Shift+Up" = "window-move-or-output-up";
+          "Mod+Shift+Right" = "window-move-or-output-right";
 
           "Mod+R" = "window-cycle-primary-extent";
           "Mod+Shift+R" = "window-cycle-secondary-extent";
@@ -208,12 +213,15 @@ in
             action = noctalia "brightness-down";
             allow_when_locked = true;
           };
+
+          "Mod+Slash" = "cheatsheet-toggle";
         };
 
         window_rule = [
           {
             blur = true;
             blur_optimized = false;
+            blur_ignore_alpha = 0.01;
           }
           {
             match.app_id = "^dev.noctalia.Noctalia$";

@@ -2,7 +2,7 @@
 let
   unstableOverlay = _: prev: {
     unstable = import inputs.nixpkgs-unstable {
-      system = "x86_64-linux";
+      inherit (prev.stdenv.hostPlatform) system;
       inherit (prev) config;
     };
   };

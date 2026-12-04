@@ -18,9 +18,10 @@
 
       stylix = {
         enable = true;
-        enableReleaseChecks = false;
         polarity = "dark";
         base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-hard.yaml";
+
+        opacity.terminal = 0.3;
 
         targets = {
           neovim.enable = false;

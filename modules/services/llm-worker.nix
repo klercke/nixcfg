@@ -141,7 +141,7 @@
 
           serviceConfig = {
             ExecStart =
-              "${pkgs.unstable.llama-swap}/bin/llama-swap"
+              "${pkgs.llama-swap}/bin/llama-swap"
               + " --config ${swapConfig}"
               + " --listen ${toString listenAddress}:${toString cfg.port}";
             DynamicUser = true;

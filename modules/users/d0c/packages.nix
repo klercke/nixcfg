@@ -46,6 +46,7 @@
         obsidian
         kdePackages.okular
         rpi-imager
+        webcord
 
         # Dev tools
         age
@@ -69,6 +70,7 @@
         # Homelab tools
         caligula
         john
+        proxmox-auto-install-assistant
         xorriso # needed for proxmox auto install asst.
 
         # Networking tools
@@ -93,8 +95,6 @@
 
         music-assistant-desktop # App is alpha
         opencode # Development happens fast
-        proxmox-auto-install-assistant # Testing to see if the latest version fixes my issue with pdm
-        webcord # Stable version stopped loading for me
       ];
     in
     {
