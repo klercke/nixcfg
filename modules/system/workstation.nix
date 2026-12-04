@@ -35,6 +35,7 @@
         config.flake.modules.nixos.desktop
         config.flake.modules.nixos.gaming
         config.flake.modules.nixos.netbird
+        config.flake.modules.nixos.btrfs
       ];
 
       environment.systemPackages = [
