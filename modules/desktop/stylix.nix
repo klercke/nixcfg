@@ -23,6 +23,11 @@
 
         opacity.terminal = 0.3;
 
+        fonts.monospace = {
+          package = pkgs.ioskeley-mono.term;
+          name = "Ioskeley Mono Term";
+        };
+
         targets = {
           neovim.enable = false;
           hyprland.enable = false;
