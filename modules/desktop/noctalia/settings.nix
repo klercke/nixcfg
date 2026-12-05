@@ -16,6 +16,8 @@
         #   builtin = "gruvbox";
         #};
 
+        lockscreen.allow_empty_password = true;
+
         wallpaper = {
           enabled = true;
           # Managed by Stylix

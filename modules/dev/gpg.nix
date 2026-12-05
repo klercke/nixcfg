@@ -9,6 +9,15 @@
         gnupg
         pinentry-curses
       ];
+
+      security.pam.u2f = {
+        enable = true;
+        control = "sufficient";
+        settings = {
+          cue = true;
+          origin = "pam://protonet";
+        };
+      };
     };
 
   flake.modules.homeManager.gpg =
