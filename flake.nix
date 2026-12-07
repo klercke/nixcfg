@@ -66,6 +66,11 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
+    jackify-nix = {
+      url = "github:oscar370/jackify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     import-tree.url = "github:vic/import-tree";
   };
 

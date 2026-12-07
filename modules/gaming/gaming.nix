@@ -1,4 +1,4 @@
-{
+{ inputs, ... }: {
   flake.modules.nixos.gaming =
     { pkgs, ... }:
     {
@@ -21,6 +21,7 @@
         wineWow64Packages.stable
         xrandr
         p7zip
+        inputs.jackify-nix.packages.${pkgs.stdenv.hostPlatform.system}.jackify
       ];
 
       environment.sessionVariables = {
