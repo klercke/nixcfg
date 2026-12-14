@@ -26,6 +26,7 @@
       "v /home/d0c/Downloads 0755 d0c users - -"
       "v /home/d0c/.cache 0700 d0c users - -"
       "v /home/d0c/.local/share/docker 0700 d0c users - -"
+      "v /home/d0c/.local/share/containers 0700 d0c users - -"
     ];
 
   };

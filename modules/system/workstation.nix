@@ -31,7 +31,7 @@
         config.flake.modules.nixos.webusb
         config.flake.modules.nixos.qdmr
         config.flake.modules.nixos.zapp
-        config.flake.modules.nixos.rootless-docker
+        config.flake.modules.nixos.rootless-podman
         config.flake.modules.nixos.desktop
         config.flake.modules.nixos.gaming
         config.flake.modules.nixos.netbird
