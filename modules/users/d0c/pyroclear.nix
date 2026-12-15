@@ -20,5 +20,6 @@
       };
 
       home.shellAliases.clear = "pyroclear";
+      programs.nushell.shellAliases.clear = "pyroclear";
     };
 }

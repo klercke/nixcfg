@@ -27,5 +27,35 @@
         direnv allow "$root"
       }
     '';
+
+    programs.nushell.extraConfig = ''
+      def "nu-complete devshell" [] { [go iac python rust web] }
+
+      # Point direnv at one of nixcfg's portable shells for the current repo.
+      def devshell [lang: string@"nu-complete devshell"] {
+        let toplevel = ^git rev-parse --show-toplevel | complete
+        if $toplevel.exit_code != 0 {
+          error make --unspanned { msg: "devshell: not inside a git repository" }
+        }
+        let root = $toplevel.stdout | str trim
+
+        let envrc = $root | path join .envrc
+        if ($envrc | path exists) {
+          error make --unspanned { msg: $"devshell: ($envrc) already exists" }
+        }
+
+        let exclude = ^git -C $root rev-parse --path-format=absolute --git-path info/exclude | str trim
+        mkdir ($exclude | path dirname)
+        let existing = if ($exclude | path exists) { open --raw $exclude | lines } else { [] }
+        for entry in [.envrc .direnv] {
+          if $entry not-in $existing {
+            $"($entry)\n" | save --append $exclude
+          }
+        }
+
+        $"use flake ($env.HOME)/nixcfg#($lang)\n" | save $envrc
+        ^direnv allow $root
+      }
+    '';
   };
 }

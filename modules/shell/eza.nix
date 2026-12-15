@@ -5,7 +5,7 @@
       enableZshIntegration = true;
       enableBashIntegration = true;
       enableFishIntegration = true;
-      enableNushellIntegration = true;
+      enableNushellIntegration = false;
       icons = "auto";
       colors = "auto";
       git = true;

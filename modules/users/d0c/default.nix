@@ -21,6 +21,7 @@
         config.flake.modules.homeManager.d0c-packages
         config.flake.modules.homeManager.pyroclear
         config.flake.modules.homeManager.zsh
+        config.flake.modules.homeManager.nushell
         config.flake.modules.homeManager.zoxide
         config.flake.modules.homeManager.starship
         config.flake.modules.homeManager.eza
@@ -43,6 +44,13 @@
           lg = "lazygit";
           cat = "bat";
           find = "fd";
+          tf = "tofu";
+          man = "batman";
+        };
+
+        nushell.shellAliases = {
+          lg = "lazygit";
+          cat = "bat";
           tf = "tofu";
           man = "batman";
         };
