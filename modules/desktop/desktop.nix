@@ -16,6 +16,7 @@
       firefox
       thunderbird
       mime-apps
+      media
     ];
   };
 }

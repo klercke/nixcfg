@@ -46,6 +46,7 @@
         obsidian
         kdePackages.okular
         rpi-imager
+        vlc
         webcord
 
         # Dev tools
