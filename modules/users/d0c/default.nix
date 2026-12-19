@@ -32,6 +32,7 @@
         config.flake.modules.homeManager.zellij
         config.flake.modules.homeManager.direnv
         config.flake.modules.homeManager.devshell
+        config.flake.modules.homeManager.gh-issue-branch
         config.flake.modules.homeManager.delta
         config.flake.modules.homeManager.neovim
         config.flake.modules.homeManager.latex
