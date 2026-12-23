@@ -18,6 +18,7 @@
       config.flake.modules.nixos.sim-controllers
       config.flake.modules.nixos.llm-worker
       config.flake.modules.nixos.transmission
+      config.flake.modules.nixos.openssh
     ];
 
     networking.hostName = "thor";
