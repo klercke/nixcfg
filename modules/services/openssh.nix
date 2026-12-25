@@ -11,6 +11,7 @@
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
         AllowUsers = [ "d0c" ];
+        StreamLocalBindUnlink = "yes";
       };
     };
 

@@ -32,12 +32,16 @@
         scdaemonSettings = {
           disable-ccid = true;
         };
+        settings = {
+          no-autostart = true;
+        };
       };
 
       services.gpg-agent = {
         enable = true;
         defaultCacheTtl = 60;
         maxCacheTtl = 120;
+        enableExtraSocket = true;
         pinentry = {
           package = pkgs.pinentry-qt;
           program = "pinentry-qt";

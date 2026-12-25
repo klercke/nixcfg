@@ -23,6 +23,22 @@
     home-manager.sharedModules = [
       config.flake.modules.homeManager.freyr-hyprland
       config.flake.modules.homeManager.freyr-umbriel
+      {
+        programs.ssh = {
+          enable = true;
+          enableDefaultConfig = false;
+          matchBlocks."thor-remote" = {
+            hostname = "thor.netbird.cloud";
+            user = "d0c";
+            remoteForwards = [
+              {
+                bind.address = "/run/user/1000/gnupg/S.gpg-agent";
+                host.address = "/run/user/1000/gnupg/S.gpg-agent.extra";
+              }
+            ];
+          };
+        };
+      }
     ];
   };
 }
