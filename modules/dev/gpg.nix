@@ -27,6 +27,12 @@
         pinentry-qt
       ];
 
+      # Tools never start a standalone agent; systemd socket activation does that.
+      # On thor this keeps a local agent from taking the socket forwarded from freyr.
+      home.file.".gnupg/common.conf".text = ''
+        no-autostart
+      '';
+
       programs.gpg = {
         enable = true;
         scdaemonSettings = {
