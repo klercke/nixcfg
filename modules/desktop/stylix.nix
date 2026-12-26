@@ -33,6 +33,7 @@
           hyprland.enable = false;
           waybar.enable = false;
           btop.enable = false;
+          gtksourceview.enable = false;
           firefox = {
             enable = true;
             profileNames = [ "default" ];
