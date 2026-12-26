@@ -243,11 +243,11 @@
     "hlac": {
       "flake": false,
       "locked": {
-        "lastModified": 1798302287,
-        "narHash": "sha256-O+Ehs452duebC8DjDSKQ4Aq/TjlKRzdQrhiry0oXWvc=",
+        "lastModified": 1798304229,
+        "narHash": "sha256-nmeqAmRYLXlI5Fs2Lx7Hv0rvY8H7UgNBjo4oIcV66hk=",
         "owner": "klercke",
         "repo": "homelab-as-code",
-        "rev": "6c3ae756a058986d13a8ebe97d6d1cc4882695a5",
+        "rev": "4aeb837828bb51fcebc742ac3626fe07029b8558",
         "type": "github"
       },
       "original": {

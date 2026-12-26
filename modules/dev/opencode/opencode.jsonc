@@ -49,9 +49,8 @@
       // Costs are USD per million tokens.
       // Local prices are electricity only, at $0.22/kWh.
       // The GPUs were bought for gaming, so no wear is charged.
-      // thor assumes 300 W extra while generating and 25/800 tok/s output/prompt.
+      // thor assumes 300 W extra while generating and 35/1150 tok/s output/prompt (measured).
       // inference01 assumes 150 W and 29/650 tok/s.
-      // Replace them with measured speeds once evals exist.
       "models": {
         "qwen4-35b": {
           "name": "Qwen4 35B-A3B (thor)",
@@ -62,7 +61,7 @@
             "output": ["text"]
           },
           "limit": { "context": 65536, "output": 8192 },
-          "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
+          "cost": { "input": 0.016, "output": 0.52, "cache": { "read": 0 } }
         },
         "gpt-oss-20b": {
           "name": "gpt-oss 20B (thor)",
@@ -128,12 +127,16 @@
         // and Claude costs read slightly low.
         // LiteLLM's spend tracking is the authoritative figure.
         "opus": {
-          "name": "Claude Opus 5.5",
+          "name": "Claude Opus 5.6",
           "cost": { "input": 4, "output": 20, "cache": { "read": 0.2, "write": 5 } }
         },
         "sonnet": {
-          "name": "Claude Sonnet 5.5",
+          "name": "Claude Sonnet 5.6",
           "cost": { "input": 2, "output": 10, "cache": { "read": 0.1, "write": 2.5 } }
+        },
+        "fable": {
+          "name": "Claude Fable 5.2",
+          "cost": { "input": 8, "output": 40, "cache": { "read": 0.2, "write": 10 } }
         },
         // Haiku is billed at a higher rate once a prompt passes 100K tokens.
         "haiku": {
