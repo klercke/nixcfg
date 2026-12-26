@@ -12,87 +12,142 @@
   "lsp": true,
 
   // Everything routes through the ProtoNet gateway (LiteLLM on llm01).
-  // Fallback for anything without its own model; agents below override it.
-  "model": "protonet/gpt-oss-20b",
+  // Fallback for anything without its own model, such as subagents.
+  // It matches the agents below so a subagent never forces a model swap on thor.
+  "model": "protonet/qwen4-35b",
 
-  // Titles and summaries. Forces a model swap on thor while a local agent
-  // is working; switch to protonet/haiku if the pauses get annoying.
-  "small_model": "protonet/qwen-9b",
+  // Titles and summaries.
+  // gemma-12b-utility stays loaded on inference01, which avoids model swaps on thor
+  // while a local agent is working.
+  "small_model": "protonet/gemma-12b-utility",
 
   "agent": {
-    // Local pair on thor
+    // Both primary agents share one model on thor, so switching between them never swaps.
     "plan": {
       "mode": "primary",
-      "model": "protonet/gpt-oss-20b",
-      "description": "Plan with gpt-oss on thor. Read-only.",
+      "model": "protonet/qwen4-35b",
+      "description": "Plan with Qwen4 35B on thor. Read-only.",
       "permission": { "edit": "deny", "bash": "ask" }
     },
     "build": {
       "mode": "primary",
-      "model": "protonet/devstral-small-24b",
-      "description": "Build with Devstral on thor."
+      "model": "protonet/qwen4-35b",
+      "description": "Build with Qwen4 35B on thor."
     }
   },
 
-  "provider": {
+  "providers": {
     "protonet": {
-      "npm": "@ai-sdk/openai-compatible",
+      "package": "aisdk:@ai-sdk/openai-compatible",
       "name": "ProtoNet LLM gateway",
-      "options": {
+      "settings": {
         "baseURL": "https://llm.int.ptxe.dev/v1",
         // Scoped LiteLLM key, kept outside the repo until sops exists
         "apiKey": "{file:~/.config/opencode/litellm.key}"
       },
-      // Keys must match registries/models.yaml in hlac
+      // Keys must match registries/models.yaml in hlac.
+      // Costs are USD per million tokens.
+      // Local prices are electricity only, at $0.22/kWh.
+      // The GPUs were bought for gaming, so no wear is charged.
+      // thor assumes 300 W extra while generating and 25/800 tok/s output/prompt.
+      // inference01 assumes 150 W and 29/650 tok/s.
+      // Replace them with measured speeds once evals exist.
       "models": {
+        "qwen4-35b": {
+          "name": "Qwen4 35B-A3B (thor)",
+          "capabilities": {
+            "tools": true,
+            "reasoning": { "supported": true },
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": { "context": 65536, "output": 8192 },
+          "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
+        },
         "gpt-oss-20b": {
           "name": "gpt-oss 20B (thor)",
-          "reasoning": true,
-          "tool_call": true,
-          "limit": { "context": 32768, "output": 8192 }
+          "capabilities": { "tools": true, "reasoning": { "supported": true } },
+          "limit": { "context": 32768, "output": 8192 },
+          "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
         },
         "devstral-small-24b": {
           "name": "Devstral Small 2 24B (thor)",
-          "tool_call": true,
-          "limit": { "context": 24576, "output": 8192 }
+          "capabilities": { "tools": true },
+          "limit": { "context": 24576, "output": 8192 },
+          "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
         },
         "gemma-moe": {
           "name": "Gemma 4 26B-A4B (thor)",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "modalities": { "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 16384, "output": 4096 }
+          "capabilities": {
+            "tools": true,
+            "reasoning": { "supported": true },
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": { "context": 16384, "output": 4096 },
+          "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
         },
         "gemma-12b": {
           "name": "Gemma 4 12B (thor)",
-          "tool_call": true,
-          "attachment": true,
-          "modalities": { "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 65536, "output": 8192 }
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 8192 },
+          "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
         },
         "qwen-9b": {
           "name": "Qwen3.5 9B (thor)",
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "modalities": { "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 65536, "output": 8192 }
+          "capabilities": {
+            "tools": true,
+            "reasoning": { "supported": true },
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": { "context": 65536, "output": 8192 },
+          "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
         },
         "qwen-27b": {
           "name": "Qwen3.8 27B Q3 (thor)",
-          "reasoning": true,
-          "tool_call": true,
-          "limit": { "context": 16384, "output": 4096 }
+          "capabilities": { "tools": true, "reasoning": { "supported": true } },
+          "limit": { "context": 16384, "output": 4096 },
+          "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
         },
         "gemma-12b-abliterated": {
           "name": "Gemma 4 12B abliterated (thor)",
-          "tool_call": true,
-          "limit": { "context": 32768, "output": 8192 }
+          "capabilities": { "tools": true },
+          "limit": { "context": 32768, "output": 8192 },
+          "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
         },
-        "opus": { "name": "Claude Opus 5.5" },
-        "sonnet": { "name": "Claude Sonnet 5.5" },
-        "haiku": { "name": "Claude Haiku 5.5" }
+        "gemma-12b-utility": {
+          "name": "Gemma 4 12B utility (inference01)",
+          "capabilities": { "tools": true },
+          "limit": { "context": 16384, "output": 4096 },
+          "cost": { "input": 0.01, "output": 0.32, "cache": { "read": 0 } }
+        },
+        // Cloud prices are Claude API list prices.
+        // cache.write is the 5-minute rate, which the gateway uses.
+        // The OpenAI-compatible route reports no cache writes, so they are billed as input
+        // and Claude costs read slightly low.
+        // LiteLLM's spend tracking is the authoritative figure.
+        "opus": {
+          "name": "Claude Opus 5.5",
+          "cost": { "input": 4, "output": 20, "cache": { "read": 0.2, "write": 5 } }
+        },
+        "sonnet": {
+          "name": "Claude Sonnet 5.5",
+          "cost": { "input": 2, "output": 10, "cache": { "read": 0.1, "write": 2.5 } }
+        },
+        // Haiku is billed at a higher rate once a prompt passes 100K tokens.
+        "haiku": {
+          "name": "Claude Haiku 5.5",
+          "cost": [
+            { "input": 0.1, "output": 0.5, "cache": { "read": 0.01, "write": 0.125 } },
+            {
+              "tier": { "type": "context", "size": 100000 },
+              "input": 0.5,
+              "output": 2.5,
+              "cache": { "read": 0.05, "write": 0.625 }
+            }
+          ]
+        }
       }
     }
   },
