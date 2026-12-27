@@ -60,7 +60,10 @@
             "input": ["text", "image"],
             "output": ["text"]
           },
-          "limit": { "context": 65536, "output": 8192 },
+          // input caps the compaction window. The LiteLLM hook falls back above ~50,800
+          // prompt tokens (8k reply), so compact at ~44,000 to leave headroom for
+          // count differences and large tool results.
+          "limit": { "context": 65536, "input": 60000, "output": 8192 },
           "cost": { "input": 0.016, "output": 0.52, "cache": { "read": 0 } }
         },
         "gpt-oss-20b": {
@@ -89,7 +92,8 @@
         "gemma-12b": {
           "name": "Gemma 4 12B (thor)",
           "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 65536, "output": 8192 },
+          // Same 65536 ctx / 8k reply gap as qwen4-35b; cap compaction below the hook cutoff.
+          "limit": { "context": 65536, "input": 60000, "output": 8192 },
           "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
         },
         "qwen-9b": {
@@ -100,7 +104,8 @@
             "input": ["text", "image"],
             "output": ["text"]
           },
-          "limit": { "context": 65536, "output": 8192 },
+          // Same 65536 ctx / 8k reply gap as qwen4-35b; cap compaction below the hook cutoff.
+          "limit": { "context": 65536, "input": 60000, "output": 8192 },
           "cost": { "input": 0.02, "output": 0.73, "cache": { "read": 0 } }
         },
         "qwen-27b": {
