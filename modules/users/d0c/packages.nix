@@ -51,6 +51,7 @@
 
         # Dev tools
         age
+        awscli2
         bacon
         dotter
         gh
