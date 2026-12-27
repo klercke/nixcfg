@@ -164,6 +164,20 @@
     }
   },
 
+  // Gateway MCP endpoint. Keys only see the tools they are granted in hlac.
+  "mcp": {
+    "servers": {
+      "protonet": {
+        "type": "remote",
+        "url": "https://llm.int.ptxe.dev/mcp/",
+        "oauth": false,
+        "headers": {
+          "x-litellm-api-key": "Bearer {file:~/.config/opencode/litellm.key}"
+        }
+      }
+    }
+  },
+
   "permission": {
     "edit": "allow",
     "webfetch": "allow",
